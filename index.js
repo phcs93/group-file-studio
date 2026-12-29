@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                     pixels.push(row);
                 }
-                editTile(artIndex, tileIndex, pixels, image.width, image.height);
+                editTile(artIndex, tileIndex, pixels);
             };
         }
     });
@@ -977,7 +977,7 @@ function editLookupTable(swapIndex, colorIndex) {
 }
 
 // edit tile
-function editTile(artIndex, tileIndex, pixels, width, height) {
+function editTile(artIndex, tileIndex, pixels) {
 
     const findClosestColor = (color, colors) => {
         let closestColorIndex = null;
@@ -1009,6 +1009,7 @@ function editTile(artIndex, tileIndex, pixels, width, height) {
 
     const localTileIndex = tileIndex - Globals.Arts[artIndex].localtilestart;
 
+    Globals.Arts[artIndex].tiles[localTileIndex] = [];
     for (let y = 0; y < pixels[0].length; y++) {
         Globals.Arts[artIndex].tiles[localTileIndex][y] = [];
         for (let x = 0; x < pixels.length; x++) {
@@ -1024,10 +1025,8 @@ function editTile(artIndex, tileIndex, pixels, width, height) {
     }
 
     // update tilesizx and tilesizy
-    //Globals.Arts[artIndex].tilesizx[localTileIndex] = pixels[0].length;
-    //Globals.Arts[artIndex].tilesizy[localTileIndex] = pixels.length;
-    Globals.Arts[artIndex].tilesizx[localTileIndex] = width;
-    Globals.Arts[artIndex].tilesizy[localTileIndex] = height;
+    Globals.Arts[artIndex].tilesizx[localTileIndex] = pixels[0].length;
+    Globals.Arts[artIndex].tilesizy[localTileIndex] = pixels.length;
 
     render();
 
