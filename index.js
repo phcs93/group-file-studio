@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                     pixels.push(row);
                 }
-                editTile(artIndex, tileIndex, pixels);
+                editTile(artIndex, tileIndex, pixels, width, height);
             };
         }
     });
@@ -977,7 +977,7 @@ function editLookupTable(swapIndex, colorIndex) {
 }
 
 // edit tile
-function editTile(artIndex, tileIndex, pixels) {
+function editTile(artIndex, tileIndex, pixels, width, height) {
 
     const findClosestColor = (color, colors) => {
         let closestColorIndex = null;
@@ -1024,8 +1024,10 @@ function editTile(artIndex, tileIndex, pixels) {
     }
 
     // update tilesizx and tilesizy
-    Globals.Arts[artIndex].tilesizx[localTileIndex] = pixels[0].length;
-    Globals.Arts[artIndex].tilesizy[localTileIndex] = pixels.length;
+    //Globals.Arts[artIndex].tilesizx[localTileIndex] = pixels[0].length;
+    //Globals.Arts[artIndex].tilesizy[localTileIndex] = pixels.length;
+    Globals.Arts[artIndex].tilesizx[localTileIndex] = width;
+    Globals.Arts[artIndex].tilesizy[localTileIndex] = height;
 
     render();
 
