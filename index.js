@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                     pixels.push(row);
                 }
-                editTile(artIndex, tileIndex, pixels, width, height);
+                editTile(artIndex, tileIndex, pixels, image.width, image.height);
             };
         }
     });
